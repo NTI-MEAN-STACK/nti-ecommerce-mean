@@ -12,9 +12,10 @@ dist/
 .angular/
 uploads/
 
-# Agent & Markdown documentation (keep local only)
+# Agent & Markdown documentation (keep local only, except README.md)
 AGENTS.md
 *.md
+!README.md
 deploy/
 
 # Logs & OS files
