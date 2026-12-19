@@ -1,0 +1,115 @@
+<form id="productForm" (submit)="onSubmit($event)" novalidate>
+  <div class="mb-3">
+    <label for="prodName" class="form-label fw-semibold">Product Name</label>
+    <input
+      id="prodName"
+      type="text"
+      class="form-control"
+      placeholder="e.g. Wireless Headphones"
+      [formField]="productForm.name"
+      [class.is-invalid]="showError(productForm.name)"
+    />
+    @if (showError(productForm.name)) {
+      <div class="invalid-feedback">
+        {{ productForm.name().errors()[0].message }}
+      </div>
+    }
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <label for="prodPrice" class="form-label fw-semibold">Price (EGP)</label>
+      <input
+        id="prodPrice"
+        type="number"
+        class="form-control"
+        [formField]="productForm.price"
+        [class.is-invalid]="showError(productForm.price)"
+      />
+      @if (showError(productForm.price)) {
+        <div class="invalid-feedback">
+          {{ productForm.price().errors()[0].message }}
+        </div>
+      }
+    </div>
+
+    <div class="col-md-4">
+      <label for="prodStock" class="form-label fw-semibold">Stock</label>
+      <input
+        id="prodStock"
+        type="number"
+        class="form-control"
+        [formField]="productForm.stock"
+        [class.is-invalid]="showError(productForm.stock)"
+      />
+      @if (showError(productForm.stock)) {
+        <div class="invalid-feedback">
+          {{ productForm.stock().errors()[0].message }}
+        </div>
+      }
+    </div>
+
+    <div class="col-md-4">
+      <label for="prodCategory" class="form-label fw-semibold">Category</label>
+      <select
+        id="prodCategory"
+        class="form-select"
+        [formField]="productForm.category"
+        [class.is-invalid]="showError(productForm.category)"
+      >
+        <option value="electronics">Electronics</option>
+        <option value="clothes">Clothes</option>
+        <option value="sports">Sports</option>
+      </select>
+      @if (showError(productForm.category)) {
+        <div class="invalid-feedback">
+          {{ productForm.category().errors()[0].message }}
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label for="prodDescription" class="form-label fw-semibold">Description</label>
+    <textarea
+      id="prodDescription"
+      rows="3"
+      class="form-control"
+      placeholder="Write at least 10 characters..."
+      [formField]="productForm.description"
+      [class.is-invalid]="showError(productForm.description)"
+    ></textarea>
+    @if (showError(productForm.description)) {
+      <div class="invalid-feedback">
+        {{ productForm.description().errors()[0].message }}
+      </div>
+    }
+  </div>
+
+  <div class="mb-2">
+    <label for="prodImage" class="form-label fw-semibold">
+      Product Image {{ product() ? '(Optional on edit)' : '(Required)' }}
+    </label>
+    <input
+      id="prodImage"
+      type="file"
+      accept="image/png,image/jpeg,image/webp"
+      class="form-control"
+      [class.is-invalid]="!!imageError()"
+      (change)="onImageChange($event)"
+    />
+    @if (imageError()) {
+      <div class="invalid-feedback d-block">{{ imageError() }}</div>
+    }
+  </div>
+
+  @if (imagePreview()) {
+    <div class="mt-3 text-center">
+      <img
+        [src]="imagePreview()"
+        alt="Preview"
+        class="img-thumbnail preview-img"
+      />
+    </div>
+  }
+</form>

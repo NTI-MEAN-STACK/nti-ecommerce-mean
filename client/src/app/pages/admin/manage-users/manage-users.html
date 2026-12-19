@@ -1,0 +1,166 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Manage Users</h1>
+    <p class="text-muted mb-0">Admin directory of registered and soft-deleted accounts</p>
+  </div>
+  <button
+    type="button"
+    class="btn btn-outline-primary btn-sm"
+    (click)="userService.refreshAll()"
+  >
+    <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+  </button>
+</div>
+
+<ul class="nav nav-tabs mb-4">
+  <li class="nav-item">
+    <button
+      type="button"
+      class="nav-link"
+      [class.active]="!showDeletedTab()"
+      (click)="switchTab(false)"
+    >
+      Active Users
+    </button>
+  </li>
+  <li class="nav-item">
+    <button
+      type="button"
+      class="nav-link"
+      [class.active]="showDeletedTab()"
+      (click)="switchTab(true)"
+    >
+      Soft Deleted Users
+    </button>
+  </li>
+</ul>
+
+@if (!showDeletedTab()) {
+  @if (userService.users.isLoading()) {
+    <div class="card border-0 shadow-sm rounded-4 p-4">Loading users...</div>
+  } @else if (userService.users.error()) {
+    <div class="alert alert-danger">
+      Failed to load users. Make sure you are signed in as an Admin.
+    </div>
+  } @else if (userService.users.value(); as res) {
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Verified</th>
+              <th>Joined</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of res.data.users; track user._id) {
+              <tr>
+                <td class="fw-semibold">{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <span
+                    class="badge"
+                    [class.text-bg-primary]="user.role === 'admin'"
+                    [class.text-bg-secondary]="user.role !== 'admin'"
+                  >
+                    {{ user.role | titlecase }}
+                  </span>
+                </td>
+                <td>
+                  <span
+                    class="badge"
+                    [class.text-bg-success]="user.isConfirmed"
+                    [class.text-bg-warning]="!user.isConfirmed"
+                  >
+                    {{ user.isConfirmed ? 'Confirmed' : 'Pending' }}
+                  </span>
+                </td>
+                <td class="small text-muted">{{ user.createdAt | date:'mediumDate' }}</td>
+                <td class="text-end">
+                  @if (user.role === 'admin') {
+                    <span class="badge text-bg-light border text-muted">
+                      <i class="bi bi-shield-lock me-1"></i> Protected
+                    </span>
+                  } @else {
+                    <button
+                      type="button"
+                      class="btn btn-outline-danger btn-sm"
+                      [disabled]="busyId() === user._id"
+                      (click)="softDelete(user._id)"
+                    >
+                      Soft Delete
+                    </button>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="text-center text-muted py-4">No active users found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+} @else {
+  @if (userService.deletedUsers.isLoading()) {
+    <div class="card border-0 shadow-sm rounded-4 p-4">Loading deleted users...</div>
+  } @else if (userService.deletedUsers.error()) {
+    <div class="alert alert-danger">Failed to load deleted users.</div>
+  } @else if (userService.deletedUsers.value(); as res) {
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of res.data.users; track user._id) {
+              <tr>
+                <td class="fw-semibold">{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role | titlecase }}</td>
+                <td class="text-end">
+                  <div class="d-inline-flex gap-2">
+                    <button
+                      type="button"
+                      class="btn btn-outline-success btn-sm"
+                      [disabled]="busyId() === user._id"
+                      (click)="restore(user._id)"
+                    >
+                      Restore
+                    </button>
+                    @if (user.role !== 'admin') {
+                      <button
+                        type="button"
+                        class="btn btn-danger btn-sm"
+                        [disabled]="busyId() === user._id"
+                        (click)="hardDelete(user._id)"
+                      >
+                        Permanently Delete
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="text-center text-muted py-4">No deleted users found.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+}

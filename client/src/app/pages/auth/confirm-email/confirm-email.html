@@ -1,0 +1,65 @@
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4 p-md-5">
+    <h1 class="h3 fw-bold mb-1">Confirm Email</h1>
+    <p class="text-muted small mb-4">Enter the 6-digit OTP sent to your email</p>
+
+    <form (submit)="onSubmit($event)" novalidate>
+      <div class="mb-3">
+        <label for="confirmEmail" class="form-label fw-semibold">Email</label>
+        <input
+          id="confirmEmail"
+          type="email"
+          class="form-control"
+          placeholder="you@example.com"
+          [formField]="confirmForm.email"
+          [class.is-invalid]="showError(confirmForm.email)"
+        />
+        @if (showError(confirmForm.email)) {
+          <div class="invalid-feedback">{{ confirmForm.email().errors()[0].message }}</div>
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="confirmOtp" class="form-label fw-semibold">6-Digit OTP</label>
+        <input
+          id="confirmOtp"
+          type="text"
+          class="form-control text-center fs-5 letter-spacing"
+          placeholder="123456"
+          [formField]="confirmForm.confirmOTP"
+          [class.is-invalid]="showError(confirmForm.confirmOTP)"
+        />
+        @if (showError(confirmForm.confirmOTP)) {
+          <div class="invalid-feedback">
+            {{ confirmForm.confirmOTP().errors()[0].message }}
+          </div>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary w-100 py-2 mb-2"
+        [disabled]="confirmForm().invalid() || confirmForm().submitting()"
+      >
+        @if (confirmForm().submitting()) {
+          <span class="spinner-border spinner-border-sm me-1"></span> Verifying...
+        } @else {
+          Verify Email
+        }
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary w-100 btn-sm"
+        [disabled]="resending()"
+        (click)="handleResendOTP()"
+      >
+        {{ resending() ? 'Sending...' : 'Resend OTP' }}
+      </button>
+    </form>
+
+    <p class="text-center small text-muted mt-4 mb-0">
+      Back to <a routerLink="/auth/login" class="fw-semibold text-decoration-none">Login</a>
+    </p>
+  </div>
+</div>

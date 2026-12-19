@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #f1f5f9 100%);
+}
+
+.hero-eyebrow {
+  background-color: rgba(15, 23, 42, 0.06);
+  color: var(--brand-navy);
+  font-weight: 600;
+}
+
+.featured-hero-img {
+  object-fit: contain;
+}
+
+.category-tile {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.category-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--cta-orange);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.cat-icon-box {
+  width: 48px;
+  height: 48px;
+  background-color: #f8fafc;
+  color: var(--brand-navy);
+  border: 1px solid var(--border-subtle);
+}

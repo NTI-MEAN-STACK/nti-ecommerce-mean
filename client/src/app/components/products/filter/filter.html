@@ -1,0 +1,11 @@
+<select
+  class="form-select toolbar-select"
+  aria-label="Filter by category"
+  [ngModel]="productService.category()"
+  (ngModelChange)="onCategoryChange($event)"
+>
+  <option value="">All Categories</option>
+  <option value="electronics">Electronics</option>
+  <option value="clothes">Clothes</option>
+  <option value="sports">Sports</option>
+</select>

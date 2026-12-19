@@ -1,0 +1,12 @@
+<select
+  class="form-select toolbar-select"
+  aria-label="Sort products"
+  [ngModel]="productService.sort()"
+  (ngModelChange)="onSortChange($event)"
+>
+  <option value="">Newest First</option>
+  <option value="name">Name: A to Z</option>
+  <option value="-name">Name: Z to A</option>
+  <option value="price">Price: Low to High</option>
+  <option value="-price">Price: High to Low</option>
+</select>

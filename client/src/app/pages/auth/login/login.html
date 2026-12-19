@@ -1,0 +1,70 @@
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4 p-md-5">
+    <h1 class="h3 fw-bold mb-1">Login</h1>
+    <p class="text-muted small mb-4">Sign in to your account to continue</p>
+
+    <form (submit)="onSubmit($event)" novalidate>
+      <div class="mb-3">
+        <label for="loginEmail" class="form-label fw-semibold">Email</label>
+        <input
+          id="loginEmail"
+          type="email"
+          class="form-control"
+          placeholder="you@example.com"
+          [formField]="loginForm.email"
+          [class.is-invalid]="showError(loginForm.email)"
+        />
+        @if (showError(loginForm.email)) {
+          <div class="invalid-feedback">{{ loginForm.email().errors()[0].message }}</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <label for="loginPassword" class="form-label fw-semibold mb-1">Password</label>
+          <a routerLink="/auth/forget-password" class="small text-decoration-none">
+            Forgot password?
+          </a>
+        </div>
+        <div class="password-wrapper">
+          <input
+            id="loginPassword"
+            [type]="showPassword() ? 'text' : 'password'"
+            class="form-control"
+            placeholder="••••••••"
+            [formField]="loginForm.password"
+            [class.is-invalid]="showError(loginForm.password)"
+          />
+          <button
+            type="button"
+            class="password-toggle-btn"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            (click)="showPassword.set(!showPassword())"
+          >
+            <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()"></i>
+          </button>
+        </div>
+        @if (showError(loginForm.password)) {
+          <div class="invalid-feedback d-block">{{ loginForm.password().errors()[0].message }}</div>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-cta w-100 py-2"
+        [disabled]="loginForm().invalid() || loginForm().submitting()"
+      >
+        @if (loginForm().submitting()) {
+          <span class="spinner-border spinner-border-sm me-1"></span> Signing in...
+        } @else {
+          Login
+        }
+      </button>
+    </form>
+
+    <p class="text-center small text-muted mt-4 mb-0">
+      Don't have an account?
+      <a routerLink="/auth/signup" class="fw-semibold text-decoration-none">Sign up</a>
+    </p>
+  </div>
+</div>

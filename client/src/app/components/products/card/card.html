@@ -1,0 +1,79 @@
+<article class="card product-card-shell h-100 overflow-hidden">
+  <div class="position-relative bg-white p-3 pb-0">
+    <div class="product-img-frame rounded-3 overflow-hidden position-relative p-2 d-flex align-items-center justify-content-center">
+      <img
+        [src]="product().image.url"
+        [alt]="product().name"
+        class="product-img"
+        [class.opacity-50]="product().stock === 0"
+        loading="lazy"
+      />
+    </div>
+
+    <span
+      class="badge position-absolute top-0 start-0 m-4 px-2 py-1 rounded-pill"
+      style="background-color: var(--brand-navy); color: #fff;"
+    >
+      {{ product().category | titlecase }}
+    </span>
+
+    @if (isOnSale()) {
+      <span class="badge badge-sale position-absolute top-0 end-0 m-4 px-2 py-1">
+        <i class="bi bi-tag-fill me-1"></i>Sale
+      </span>
+    }
+
+    <ng-content select="[badge]" />
+  </div>
+
+  <div class="card-body p-4 d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div class="d-flex align-items-center gap-1 small">
+        <i class="bi bi-star-fill star-rating"></i>
+        <i class="bi bi-star-fill star-rating"></i>
+        <i class="bi bi-star-fill star-rating"></i>
+        <i class="bi bi-star-fill star-rating"></i>
+        <i class="bi bi-star-half star-rating"></i>
+        <span class="text-muted-slate ms-1 fw-medium">{{ rating() }}</span>
+      </div>
+
+      <span
+        class="badge px-2 py-1"
+        [class.badge-stock-in]="product().stock > 0"
+        [class.badge-stock-out]="product().stock === 0"
+      >
+        <i
+          class="bi me-1"
+          [class.bi-check-circle-fill]="product().stock > 0"
+          [class.bi-exclamation-circle-fill]="product().stock === 0"
+        ></i>
+        {{ product().stock > 0 ? 'In Stock (' + product().stock + ')' : 'Out of Stock' }}
+      </span>
+    </div>
+
+    <h3 class="h5 card-title fw-bold mb-2 heading-brand card-title-clamp">
+      {{ product().name }}
+    </h3>
+    <p class="card-text text-body-slate small flex-grow-1 mb-3 card-desc-clamp">
+      {{ product().description | trunc:90 }}
+    </p>
+
+    <div class="d-flex align-items-baseline justify-content-between pt-3 border-top mb-3">
+      <div class="d-flex align-items-baseline gap-2">
+        <span class="fw-bold fs-4" style="color: var(--brand-navy);">
+          {{ product().price | currency:'EGP':'code':'1.0-0' }}
+        </span>
+        @if (isOnSale()) {
+          <span class="small text-muted-slate text-decoration-line-through">
+            {{ originalPrice() | currency:'EGP':'code':'1.0-0' }}
+          </span>
+        }
+      </div>
+      <span class="small text-muted-slate">VAT incl.</span>
+    </div>
+
+    <div class="d-grid gap-2">
+      <ng-content select="[actions]" />
+    </div>
+  </div>
+</article>

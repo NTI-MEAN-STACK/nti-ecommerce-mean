@@ -1,0 +1,12 @@
+@if (total() > productService.limit()) {
+  <div class="d-flex justify-content-center mt-4">
+    <ngb-pagination
+      [collectionSize]="total()"
+      [page]="productService.page()"
+      [pageSize]="productService.limit()"
+      [maxSize]="5"
+      [boundaryLinks]="true"
+      (pageChange)="productService.page.set($event)"
+    />
+  </div>
+}

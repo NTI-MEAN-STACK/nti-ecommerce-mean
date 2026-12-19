@@ -1,0 +1,133 @@
+<div class="container py-5">
+  <div class="mb-4">
+    <a routerLink="/products" class="btn btn-navy-outline btn-sm px-3">
+      <i class="bi bi-arrow-left me-1"></i> Back to Products
+    </a>
+  </div>
+
+  @if (productService.product.isLoading()) {
+    <div class="surface-card p-4 placeholder-glow">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <div class="placeholder w-100 rounded-3" style="height: 360px;"></div>
+        </div>
+        <div class="col-md-7">
+          <span class="placeholder col-3 mb-3"></span>
+          <h2 class="placeholder col-8 mb-3"></h2>
+          <p class="placeholder col-12"></p>
+          <p class="placeholder col-10"></p>
+          <span class="placeholder col-4 mt-4"></span>
+        </div>
+      </div>
+    </div>
+  } @else if (productService.product.error()) {
+    <div class="surface-card p-4 border-danger-subtle text-danger">
+      Could not load this product. It may have been removed or you may need to login.
+    </div>
+  } @else if (productService.product.value(); as res) {
+    <div class="surface-card overflow-hidden">
+      <div class="row g-0">
+        <div class="col-md-5 bg-white d-flex align-items-center justify-content-center p-4 border-end">
+          <img
+            [src]="res.data.product.image.url"
+            [alt]="res.data.product.name"
+            class="img-fluid rounded-3 details-img"
+          />
+        </div>
+
+        <div class="col-md-7 p-4 p-md-5 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span
+              class="badge rounded-pill px-3 py-1"
+              style="background-color: var(--brand-navy); color: #fff;"
+            >
+              {{ res.data.product.category | titlecase }}
+            </span>
+
+            <span
+              class="badge px-3 py-1"
+              [class.badge-stock-in]="res.data.product.stock > 0"
+              [class.badge-stock-out]="res.data.product.stock === 0"
+            >
+              {{ res.data.product.stock > 0 ? 'In Stock (' + res.data.product.stock + ' available)' : 'Out of Stock' }}
+            </span>
+          </div>
+
+          <div class="d-flex align-items-center gap-1 mb-2 small">
+            <i class="bi bi-star-fill star-rating"></i>
+            <i class="bi bi-star-fill star-rating"></i>
+            <i class="bi bi-star-fill star-rating"></i>
+            <i class="bi bi-star-fill star-rating"></i>
+            <i class="bi bi-star-half star-rating"></i>
+            <span class="text-muted-slate ms-2">4.7 (Verified Reviews)</span>
+          </div>
+
+          <h1 class="h2 fw-bold mb-3">{{ res.data.product.name }}</h1>
+
+          <div class="d-flex align-items-baseline gap-2 mb-3">
+            <span class="display-6 fw-bold" style="color: var(--brand-navy);">
+              {{ res.data.product.price | currency:'EGP':'code':'1.0-0' }}
+            </span>
+            @if (res.data.product.stock > 0 && res.data.product.price < 2000) {
+              <span class="badge badge-sale px-2 py-1">Sale</span>
+            }
+          </div>
+
+          <p class="text-body-slate flex-grow-1 lh-lg mb-4">
+            {{ res.data.product.description }}
+          </p>
+
+          @if (res.data.product.stock > 0) {
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+              <div class="input-group" style="width: 130px;">
+                <button
+                  type="button"
+                  class="btn btn-navy-outline"
+                  (click)="decrementQty()"
+                >
+                  -
+                </button>
+                <span class="form-control text-center fw-bold bg-white">
+                  {{ qty() }}
+                </span>
+                <button
+                  type="button"
+                  class="btn btn-navy-outline"
+                  [disabled]="qty() >= res.data.product.stock"
+                  (click)="incrementQty(res.data.product.stock)"
+                >
+                  +
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-cta px-4 py-2 flex-grow-1"
+                (click)="addToCart(res.data.product)"
+              >
+                <i class="bi bi-cart-plus me-1"></i> Add to Cart
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-cta px-4 py-2 flex-grow-1"
+                (click)="buyNow(res.data.product)"
+              >
+                <i class="bi bi-lightning-charge-fill me-1"></i> Buy Now
+              </button>
+            </div>
+          } @else {
+            <div class="alert alert-danger rounded-3 mb-4">
+              This item is currently out of stock. Check back soon!
+            </div>
+          }
+
+          <div class="border-top pt-3 mt-auto small text-muted-slate d-flex flex-wrap gap-3">
+            <span>Added: {{ res.data.product.createdAt | date:'mediumDate' }}</span>
+            <span>Updated: {{ res.data.product.updatedAt | date:'mediumDate' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

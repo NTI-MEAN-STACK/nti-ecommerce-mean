@@ -1,0 +1,226 @@
+<!-- Light, spacious 60% white/slate Hero Banner -->
+<section class="hero-section py-5 border-bottom">
+  <div class="container-xxl px-4 px-lg-5 py-lg-3">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-7">
+        <span class="hero-eyebrow badge rounded-pill px-3 py-2 mb-3">
+          <i class="bi bi-stars me-1"></i> New Season Collection
+        </span>
+
+        <h1 class="display-4 fw-bold mb-3 heading-brand">
+          Smart Shopping for Everyday Tech, Fashion &amp; Sports
+        </h1>
+
+        <p class="lead text-body-slate mb-4" style="max-width: 580px;">
+          Explore curated products with verified quality, clear pricing, and real-time stock
+          tracking—delivered right to your door.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <a routerLink="/products" class="btn btn-cta btn-lg px-4 py-2">
+            <i class="bi bi-bag-fill me-2"></i>Shop Collection
+          </a>
+          <a routerLink="/cart" class="btn btn-navy-outline btn-lg px-4 py-2">
+            <i class="bi bi-cart3 me-2"></i>View Cart
+          </a>
+        </div>
+
+        <div class="d-flex flex-wrap gap-4 pt-2 small text-muted-slate">
+          <span>
+            <i class="bi bi-check-circle-fill me-1" style="color: var(--status-success);"></i>
+            In-Stock Guarantee
+          </span>
+          <span>
+            <i class="bi bi-star-fill me-1" style="color: var(--status-star);"></i>
+            4.8/5 Customer Rating
+          </span>
+          <span>
+            <i class="bi bi-shield-check me-1" style="color: var(--brand-navy);"></i>
+            Secure Checkout
+          </span>
+        </div>
+      </div>
+
+      <!-- Featured Product Spotlight Card (Pure White #FFFFFF) -->
+      <div class="col-lg-5">
+        @if (featuredProduct(); as featured) {
+          <div class="surface-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span
+                class="badge rounded-pill px-3 py-1"
+                style="background-color: var(--brand-navy); color: #fff;"
+              >
+                Featured Pick
+              </span>
+              <span class="small fw-semibold text-muted-slate">
+                {{ featured.category | titlecase }}
+              </span>
+            </div>
+
+            <div class="rounded-4 overflow-hidden bg-light mb-3 p-3 d-flex align-items-center justify-content-center" style="height: 240px;">
+              <img
+                [src]="featured.image.url"
+                [alt]="featured.name"
+                class="featured-hero-img w-100 h-100"
+              />
+            </div>
+
+            <div class="d-flex align-items-center gap-1 small mb-2">
+              <i class="bi bi-star-fill star-rating"></i>
+              <i class="bi bi-star-fill star-rating"></i>
+              <i class="bi bi-star-fill star-rating"></i>
+              <i class="bi bi-star-fill star-rating"></i>
+              <i class="bi bi-star-half star-rating"></i>
+              <span class="text-muted-slate ms-1">Top Rated</span>
+              <span
+                class="badge ms-auto px-2 py-1"
+                [class.badge-stock-in]="featured.stock > 0"
+                [class.badge-stock-out]="featured.stock === 0"
+              >
+                {{ featured.stock > 0 ? 'In Stock' : 'Out of Stock' }}
+              </span>
+            </div>
+
+            <h2 class="h5 fw-bold mb-1 heading-brand">{{ featured.name }}</h2>
+            <p class="fw-bold fs-4 mb-3" style="color: var(--brand-navy);">
+              {{ featured.price | currency:'EGP':'code':'1.0-0' }}
+            </p>
+
+            <div class="d-flex gap-2">
+              <button
+                type="button"
+                class="btn btn-cta flex-grow-1 py-2"
+                [disabled]="featured.stock === 0"
+                (click)="buyNow(featured)"
+              >
+                <i class="bi bi-lightning-charge-fill me-1"></i> Buy Now
+              </button>
+              <a
+                [routerLink]="['/products', featured._id]"
+                class="btn btn-navy-outline px-3 d-flex align-items-center"
+              >
+                Details
+              </a>
+            </div>
+          </div>
+        } @else {
+          <div class="surface-card p-4 p-md-5 text-center">
+            <i class="bi bi-bag-heart display-3" style="color: var(--cta-orange);"></i>
+            <h2 class="h4 fw-bold mt-3 mb-2">Fresh Arrivals Ready</h2>
+            <p class="text-muted-slate mb-4">
+              Browse electronics, fashion, and sports essentials tailored for your lifestyle.
+            </p>
+            <a routerLink="/products" class="btn btn-cta px-4 py-2">Explore Store</a>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Category Quick Navigation -->
+<section class="container-xxl px-4 px-lg-5 pt-5">
+  <div class="row g-3">
+    @for (cat of categories; track cat.label) {
+      <div class="col-6 col-lg-3">
+        <a
+          routerLink="/products"
+          (click)="browseCategory(cat.key)"
+          class="category-tile surface-card p-3 p-md-4 d-flex align-items-center gap-3 text-decoration-none h-100"
+        >
+          <span class="cat-icon-box rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0">
+            <i class="bi {{ cat.icon }} fs-4"></i>
+          </span>
+          <div>
+            <div class="fw-bold heading-brand">{{ cat.label }}</div>
+            <div class="small text-muted-slate">{{ cat.subtitle }}</div>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Latest Products Grid -->
+<section class="container-xxl px-4 px-lg-5 py-5">
+  <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+      <h2 class="h3 fw-bold mb-1">Latest Products</h2>
+      <p class="text-muted-slate mb-0">Handpicked deals updated directly from our store</p>
+    </div>
+    <a routerLink="/products" class="btn btn-navy-outline btn-sm px-3 align-self-start">
+      View All Products <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+
+  @if (productService.homeProducts.isLoading()) {
+    <app-placeholder />
+  } @else if (productService.homeProducts.error()) {
+    <div class="surface-card p-4 border-danger-subtle d-flex justify-content-between align-items-center">
+      <span class="text-danger fw-medium">
+        Could not load products. Make sure the backend server is running on port 3000.
+      </span>
+      <button class="btn btn-sm btn-outline-danger rounded-3" (click)="productService.homeProducts.reload()">
+        Retry
+      </button>
+    </div>
+  } @else if (productService.homeProducts.value(); as res) {
+    <div class="row g-4">
+      @for (item of res.data.products | slice:0:8; track item._id) {
+        <div class="col-sm-6 col-lg-4 col-xl-3">
+          <app-card [product]="item">
+            <div actions class="d-flex gap-2">
+              <button
+                type="button"
+                class="btn btn-cta btn-sm flex-grow-1 py-2"
+                [disabled]="item.stock === 0"
+                (click)="addToCart(item)"
+              >
+                <i class="bi bi-cart-plus me-1"></i> Add to Cart
+              </button>
+              <a
+                [routerLink]="['/products', item._id]"
+                class="btn btn-navy-outline btn-sm px-3 d-flex align-items-center"
+              >
+                Details
+              </a>
+            </div>
+          </app-card>
+        </div>
+      } @empty {
+        <div class="col-12 surface-card text-center py-5 text-muted-slate">
+          No products found yet. Add products from the Admin Dashboard!
+        </div>
+      }
+    </div>
+  }
+</section>
+
+<!-- Store Trust Guarantees -->
+<section class="container-xxl px-4 px-lg-5 pb-5">
+  <div class="surface-card p-4">
+    <div class="row g-4 text-center text-md-start">
+      <div class="col-md-4 d-flex align-items-center gap-3">
+        <i class="bi bi-truck fs-2" style="color: var(--cta-orange);"></i>
+        <div>
+          <div class="fw-bold heading-brand">Fast Delivery</div>
+          <div class="small text-muted-slate">Free shipping over 2,000 EGP</div>
+        </div>
+      </div>
+      <div class="col-md-4 d-flex align-items-center gap-3">
+        <i class="bi bi-patch-check-fill fs-2" style="color: var(--status-success);"></i>
+        <div>
+          <div class="fw-bold heading-brand">Genuine Quality</div>
+          <div class="small text-muted-slate">Verified products &amp; clear stock</div>
+        </div>
+      </div>
+      <div class="col-md-4 d-flex align-items-center gap-3">
+        <i class="bi bi-arrow-repeat fs-2" style="color: var(--brand-navy);"></i>
+        <div>
+          <div class="fw-bold heading-brand">14-Day Returns</div>
+          <div class="small text-muted-slate">Hassle-free exchange support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

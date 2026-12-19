@@ -1,0 +1,142 @@
+<div class="container-xxl px-4 px-lg-5 py-5">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Products Catalog</h1>
+      <p class="text-muted-slate mb-0">
+        Filter by category, search live, and sort results
+      </p>
+    </div>
+    <button
+      type="button"
+      class="btn btn-navy-outline btn-sm align-self-start px-3"
+      (click)="productService.resetFilters()"
+    >
+      <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Filters
+    </button>
+  </div>
+
+  <!-- Unified pure-white Search, Filter, and Sort toolbar -->
+  <div class="surface-card p-3 p-md-4 mb-4">
+    <div class="row g-3 align-items-center">
+      <div class="col-lg-6">
+        <app-search />
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <app-filter />
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <app-sort />
+      </div>
+    </div>
+
+    @if (productService.search() || productService.category() || productService.sort()) {
+      <div class="d-flex flex-wrap align-items-center gap-2 pt-3 mt-3 border-top small">
+        <span class="text-muted-slate fw-medium">Active:</span>
+
+        @if (productService.search()) {
+          <button
+            type="button"
+            class="btn btn-sm rounded-pill px-3 py-1 border bg-light text-dark d-inline-flex align-items-center gap-2"
+            (click)="productService.searchInput.set(''); productService.page.set(1)"
+          >
+            <span>Search: "{{ productService.search() }}"</span>
+            <i class="bi bi-x-circle-fill text-muted-slate"></i>
+          </button>
+        }
+
+        @if (productService.category()) {
+          <button
+            type="button"
+            class="btn btn-sm rounded-pill px-3 py-1 border bg-light text-dark d-inline-flex align-items-center gap-2"
+            (click)="productService.category.set(''); productService.page.set(1)"
+          >
+            <span>Category: {{ productService.category() }}</span>
+            <i class="bi bi-x-circle-fill text-muted-slate"></i>
+          </button>
+        }
+
+        @if (productService.sort()) {
+          <button
+            type="button"
+            class="btn btn-sm rounded-pill px-3 py-1 border bg-light text-dark d-inline-flex align-items-center gap-2"
+            (click)="productService.sort.set(''); productService.page.set(1)"
+          >
+            <span>Sorted: {{ productService.sort() }}</span>
+            <i class="bi bi-x-circle-fill text-muted-slate"></i>
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  @if (productService.products.isLoading()) {
+    <app-placeholder />
+  } @else if (productService.products.error()) {
+    <div class="surface-card p-4 border-danger-subtle d-flex justify-content-between align-items-center">
+      <span class="text-danger fw-medium">
+        Failed to load products. Please check your connection and try again.
+      </span>
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-danger rounded-3"
+        (click)="productService.products.reload()"
+      >
+        Retry
+      </button>
+    </div>
+  } @else if (productService.products.value(); as res) {
+    <div class="d-flex justify-content-between align-items-center mb-3 small text-muted-slate">
+      <span>
+        Showing <strong>{{ res.results }}</strong> of
+        <strong>{{ res.total ?? res.results }}</strong> products
+      </span>
+      @if (productService.search()) {
+        <span>Matching "{{ productService.search() }}"</span>
+      }
+    </div>
+
+    <div class="row g-4">
+      @for (item of res.data.products; track item._id) {
+        <div class="col-sm-6 col-lg-4 col-xl-3">
+          <app-card [product]="item">
+            <div actions class="d-flex gap-2">
+              <button
+                type="button"
+                class="btn btn-cta btn-sm flex-grow-1 py-2"
+                [disabled]="item.stock === 0"
+                (click)="addToCart(item)"
+              >
+                <i class="bi bi-cart-plus me-1"></i> Add to Cart
+              </button>
+              <a
+                [routerLink]="['/products', item._id]"
+                class="btn btn-navy-outline btn-sm px-3 d-flex align-items-center"
+              >
+                Details
+              </a>
+            </div>
+          </app-card>
+        </div>
+      } @empty {
+        <div class="col-12">
+          <div class="surface-card text-center py-5">
+            <i class="bi bi-search display-4 text-muted-slate"></i>
+            <p class="mt-3 mb-2 fw-semibold">No matching products found</p>
+            <p class="small text-muted-slate mb-3">
+              Try a different keyword or clear your active filters.
+            </p>
+            <button
+              type="button"
+              class="btn btn-cta btn-sm px-4 py-2"
+              (click)="productService.resetFilters()"
+            >
+              Clear Filters
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <app-pagination [total]="res.total ?? res.results" />
+  }
+</div>

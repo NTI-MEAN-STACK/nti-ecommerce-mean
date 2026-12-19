@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 991.98px) {
+  :host {
+    width: 100%;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+  }
+}

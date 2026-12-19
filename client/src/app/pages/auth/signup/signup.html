@@ -1,0 +1,80 @@
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body p-4 p-md-5">
+    <h1 class="h3 fw-bold mb-1">Create Account</h1>
+    <p class="text-muted small mb-4">We will send a 6-digit OTP to verify your email</p>
+
+    <form (submit)="onSubmit($event)" novalidate>
+      <div class="mb-3">
+        <label for="signupName" class="form-label fw-semibold">Full Name</label>
+        <input
+          id="signupName"
+          type="text"
+          class="form-control"
+          placeholder="Mohamed Lotfy"
+          [formField]="signupForm.name"
+          [class.is-invalid]="showError(signupForm.name)"
+        />
+        @if (showError(signupForm.name)) {
+          <div class="invalid-feedback">{{ signupForm.name().errors()[0].message }}</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="signupEmail" class="form-label fw-semibold">Email</label>
+        <input
+          id="signupEmail"
+          type="email"
+          class="form-control"
+          placeholder="you@example.com"
+          [formField]="signupForm.email"
+          [class.is-invalid]="showError(signupForm.email)"
+        />
+        @if (showError(signupForm.email)) {
+          <div class="invalid-feedback">{{ signupForm.email().errors()[0].message }}</div>
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="signupPassword" class="form-label fw-semibold">Password</label>
+        <div class="password-wrapper">
+          <input
+            id="signupPassword"
+            [type]="showPassword() ? 'text' : 'password'"
+            class="form-control"
+            placeholder="At least 6 characters"
+            [formField]="signupForm.password"
+            [class.is-invalid]="showError(signupForm.password)"
+          />
+          <button
+            type="button"
+            class="password-toggle-btn"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            (click)="showPassword.set(!showPassword())"
+          >
+            <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()"></i>
+          </button>
+        </div>
+        @if (showError(signupForm.password)) {
+          <div class="invalid-feedback d-block">{{ signupForm.password().errors()[0].message }}</div>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-cta w-100 py-2"
+        [disabled]="signupForm().invalid() || signupForm().submitting()"
+      >
+        @if (signupForm().submitting()) {
+          <span class="spinner-border spinner-border-sm me-1"></span> Creating Account...
+        } @else {
+          Sign Up
+        }
+      </button>
+    </form>
+
+    <p class="text-center small text-muted mt-4 mb-0">
+      Already have an account?
+      <a routerLink="/auth/login" class="fw-semibold text-decoration-none">Login</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="modal-header">
+  <h5 class="modal-title fw-bold text-danger">
+    <i class="bi bi-exclamation-triangle me-2"></i>
+    {{ hardMode() ? 'Permanently Delete Product' : 'Delete Product' }}
+  </h5>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    [disabled]="submitting()"
+    (click)="activeModal.dismiss()"
+  ></button>
+</div>
+
+<div class="modal-body">
+  @if (hardMode()) {
+    <p class="mb-0">
+      Are you sure you want to <strong>permanently delete</strong> this product and its
+      Cloudinary image? This action cannot be undone.
+    </p>
+  } @else {
+    <p class="mb-2">Choose how to delete this product:</p>
+    <ul class="small text-muted mb-0">
+      <li><strong>Soft Delete:</strong> Hides the product from the store while keeping it in trash.</li>
+      <li><strong>Hard Delete:</strong> Permanently removes the product and its Cloudinary image.</li>
+    </ul>
+  }
+</div>
+
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-outline-secondary"
+    [disabled]="submitting()"
+    (click)="activeModal.dismiss()"
+  >
+    Cancel
+  </button>
+
+  @if (!hardMode()) {
+    <button
+      type="button"
+      class="btn btn-warning"
+      [disabled]="submitting()"
+      (click)="confirmDelete(false)"
+    >
+      Soft Delete
+    </button>
+  }
+
+  <button
+    type="button"
+    class="btn btn-danger"
+    [disabled]="submitting()"
+    (click)="confirmDelete(true)"
+  >
+    @if (submitting()) {
+      <span class="spinner-border spinner-border-sm me-1"></span> Deleting...
+    } @else {
+      Hard Delete
+    }
+  </button>
+</div>

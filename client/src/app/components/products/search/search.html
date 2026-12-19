@@ -1,0 +1,30 @@
+<div class="search-box d-flex align-items-center px-3" [class.has-value]="!!productService.searchInput()">
+  <i
+    class="bi bi-search search-icon me-2"
+    [class.search-icon-active]="!!productService.searchInput()"
+  ></i>
+
+  <input
+    type="text"
+    class="search-input flex-grow-1"
+    placeholder="Search products by name or description..."
+    aria-label="Search products"
+    [ngModel]="productService.searchInput()"
+    (ngModelChange)="productService.searchInput.set($event)"
+  />
+
+  @if (productService.products.isLoading() && productService.searchInput()) {
+    <span class="spinner-border spinner-border-sm text-muted-slate ms-2" role="status"></span>
+  }
+
+  @if (productService.searchInput()) {
+    <button
+      type="button"
+      class="search-clear-btn ms-2"
+      aria-label="Clear search"
+      (click)="clearSearch()"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+  }
+</div>

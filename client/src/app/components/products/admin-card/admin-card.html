@@ -1,0 +1,41 @@
+<app-card [product]="product()" class="h-100">
+  @if (isDeletedView()) {
+    <span badge class="badge text-bg-danger position-absolute top-0 end-0 m-4">
+      In Trash
+    </span>
+  }
+
+  <div actions class="d-flex gap-2">
+    @if (!isDeletedView()) {
+      <button
+        type="button"
+        class="btn btn-navy-outline btn-sm flex-grow-1"
+        (click)="editClicked.emit(product()._id)"
+      >
+        <i class="bi bi-pencil-square me-1"></i> Edit
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-danger btn-sm flex-grow-1 rounded-3"
+        (click)="deleteClicked.emit(product()._id)"
+      >
+        <i class="bi bi-trash me-1"></i> Delete
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="btn btn-outline-success btn-sm flex-grow-1 rounded-3"
+        (click)="restoreClicked.emit(product()._id)"
+      >
+        <i class="bi bi-arrow-counterclockwise me-1"></i> Restore
+      </button>
+      <button
+        type="button"
+        class="btn btn-danger btn-sm flex-grow-1 rounded-3"
+        (click)="hardDeleteClicked.emit(product()._id)"
+      >
+        <i class="bi bi-trash3-fill me-1"></i> Hard Delete
+      </button>
+    }
+  </div>
+</app-card>

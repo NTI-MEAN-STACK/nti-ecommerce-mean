@@ -1,0 +1,95 @@
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Manage Products</h1>
+    <p class="text-muted mb-0">Create, edit, soft-delete, or permanently remove products</p>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="openAddModal()">
+    <i class="bi bi-plus-lg me-1"></i> Add Product
+  </button>
+</div>
+
+<ul class="nav nav-tabs mb-4">
+  <li class="nav-item">
+    <button
+      type="button"
+      class="nav-link"
+      [class.active]="!showDeletedTab()"
+      (click)="switchTab(false)"
+    >
+      Active Products
+    </button>
+  </li>
+  <li class="nav-item">
+    <button
+      type="button"
+      class="nav-link"
+      [class.active]="showDeletedTab()"
+      (click)="switchTab(true)"
+    >
+      Trash (Soft Deleted)
+    </button>
+  </li>
+</ul>
+
+@if (!showDeletedTab()) {
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <app-search />
+    </div>
+    <div class="col-md-3">
+      <app-filter />
+    </div>
+    <div class="col-md-3">
+      <app-sort />
+    </div>
+  </div>
+
+  @if (productService.products.isLoading()) {
+    <app-placeholder />
+  } @else if (productService.products.error()) {
+    <div class="alert alert-danger">Failed to load products.</div>
+  } @else if (productService.products.value(); as res) {
+    <div class="row g-4">
+      @for (item of res.data.products; track item._id) {
+        <div class="col-md-6 col-xl-4">
+          <app-admin-card
+            [product]="item"
+            (editClicked)="openEditModal($event)"
+            (deleteClicked)="openDeleteModal($event)"
+          />
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5 text-muted bg-white rounded-4 shadow-sm">
+          No active products match your filters.
+        </div>
+      }
+    </div>
+
+    <app-pagination [total]="res.total ?? res.results" />
+  }
+} @else {
+  @if (productService.deletedProducts.isLoading()) {
+    <app-placeholder />
+  } @else if (productService.deletedProducts.error()) {
+    <div class="alert alert-danger">
+      Failed to load deleted products. Admin authentication is required.
+    </div>
+  } @else if (productService.deletedProducts.value(); as res) {
+    <div class="row g-4">
+      @for (item of res.data.products; track item._id) {
+        <div class="col-md-6 col-xl-4">
+          <app-admin-card
+            [product]="item"
+            [isDeletedView]="true"
+            (restoreClicked)="restoreProduct($event)"
+            (hardDeleteClicked)="openDeleteModal($event, true)"
+          />
+        </div>
+      } @empty {
+        <div class="col-12 text-center py-5 text-muted bg-white rounded-4 shadow-sm">
+          Trash is empty.
+        </div>
+      }
+    </div>
+  }
+}

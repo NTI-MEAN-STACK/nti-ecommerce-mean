@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+!.env.example
+.env.local
+.env.*.local
+
+# Build, cache & uploads
+dist/
+.angular/
+uploads/
+
+# Agent & Markdown documentation (keep local only)
+AGENTS.md
+*.md
+deploy/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

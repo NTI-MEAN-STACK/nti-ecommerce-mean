@@ -1,0 +1,218 @@
+/* 60-30-10 E-Commerce Color System & Design Tokens */
+:root {
+  /* 60% Primary Backgrounds */
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --border-subtle: #e2e8f0;
+
+  /* 30% Secondary Brand & Typography */
+  --brand-navy: #0f172a;
+  --brand-navy-soft: #1e293b;
+  --text-body: #334155;
+  --text-muted-slate: #64748b;
+
+  /* 10% Accent & Call-to-Action (exclusively for primary conversion actions) */
+  --cta-orange: #f97316;
+  --cta-orange-hover: #ea580c;
+
+  /* Status & Feedback Colors */
+  --status-star: #f59e0b;
+  --status-danger: #ef4444;
+  --status-success: #10b981;
+
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.heading-brand {
+  color: var(--brand-navy);
+  letter-spacing: -0.015em;
+}
+
+.text-body-slate {
+  color: var(--text-body);
+}
+
+.text-muted-slate {
+  color: var(--text-muted-slate);
+}
+
+/* Pure white surface containers & cards */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.product-card-shell {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.product-card-shell:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: #cbd5e1;
+}
+
+/* 30% Brand Navbar & Footer */
+.bg-brand-navy {
+  background-color: var(--brand-navy) !important;
+}
+
+/* 10% Accent CTA Buttons */
+.btn-cta {
+  background-color: var(--cta-orange);
+  border-color: var(--cta-orange);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--radius-btn);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-cta:hover,
+.btn-cta:focus-visible {
+  background-color: var(--cta-orange-hover);
+  border-color: var(--cta-orange-hover);
+  color: #ffffff;
+}
+
+.btn-cta:active {
+  background-color: var(--cta-orange-hover) !important;
+  border-color: var(--cta-orange-hover) !important;
+  color: #ffffff !important;
+  transform: translateY(1px);
+}
+
+.btn-cta:disabled {
+  background-color: #cbd5e1;
+  border-color: #cbd5e1;
+  color: #64748b;
+  opacity: 0.9;
+}
+
+.btn-navy-outline {
+  color: var(--brand-navy);
+  border: 1px solid #cbd5e1;
+  background-color: var(--bg-surface);
+  font-weight: 500;
+  border-radius: var(--radius-btn);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-navy-outline:hover {
+  background-color: #f1f5f9;
+  border-color: var(--brand-navy);
+  color: var(--brand-navy);
+}
+
+/* Status & Feedback Utilities */
+.star-rating {
+  color: var(--status-star);
+}
+
+.badge-sale {
+  background-color: var(--status-danger) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(239, 68, 68, 0.35);
+}
+
+.badge-stock-in {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+  color: #059669 !important;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  font-weight: 600;
+  font-size: 0.72rem;
+  border-radius: 999px;
+}
+
+.badge-stock-out {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+  color: var(--status-danger) !important;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  font-weight: 600;
+  font-size: 0.72rem;
+  border-radius: 999px;
+}
+
+.alert-checkout-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--status-success);
+  color: #065f46;
+  border-radius: var(--radius-card);
+}
+
+/* Angular View Transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+
+.form-control,
+.form-select {
+  border-radius: var(--radius-btn);
+  border-color: var(--border-subtle);
+  color: var(--text-body);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 0.2rem rgba(15, 23, 42, 0.12);
+}
+
+/* Password visibility toggle */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .form-control {
+  padding-right: 2.75rem;
+}
+
+.password-wrapper .form-control.is-invalid {
+  background-position: right 2.5rem center;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--text-muted-slate);
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 5;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.password-toggle-btn:hover {
+  color: var(--brand-navy);
+  background-color: #f1f5f9;
+}

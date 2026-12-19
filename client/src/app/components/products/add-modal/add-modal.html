@@ -1,0 +1,42 @@
+<div class="modal-header">
+  <h5 class="modal-title fw-bold">
+    <i class="bi bi-plus-circle me-2 text-primary"></i>Add New Product
+  </h5>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    [disabled]="submitting()"
+    (click)="activeModal.dismiss()"
+  ></button>
+</div>
+
+<div class="modal-body">
+  <app-product-form
+    [submitting]="submitting()"
+    (submittedProduct)="handleCreate($event)"
+  />
+</div>
+
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-outline-secondary"
+    [disabled]="submitting()"
+    (click)="activeModal.dismiss()"
+  >
+    Cancel
+  </button>
+  <button
+    type="submit"
+    form="productForm"
+    class="btn btn-primary"
+    [disabled]="submitting()"
+  >
+    @if (submitting()) {
+      <span class="spinner-border spinner-border-sm me-1"></span> Saving...
+    } @else {
+      Create Product
+    }
+  </button>
+</div>

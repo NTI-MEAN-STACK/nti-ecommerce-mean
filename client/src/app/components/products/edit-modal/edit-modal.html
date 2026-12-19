@@ -1,0 +1,52 @@
+<div class="modal-header">
+  <h5 class="modal-title fw-bold">
+    <i class="bi bi-pencil-square me-2 text-primary"></i>Edit Product
+  </h5>
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    [disabled]="submitting()"
+    (click)="activeModal.dismiss()"
+  ></button>
+</div>
+
+<div class="modal-body">
+  @if (productService.product.isLoading()) {
+    <div class="text-center py-4">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="text-muted small mt-2 mb-0">Loading product data...</p>
+    </div>
+  } @else if (productService.product.error()) {
+    <div class="alert alert-danger mb-0">Failed to load product details.</div>
+  } @else if (productService.product.value(); as res) {
+    <app-product-form
+      [product]="res.data.product"
+      [submitting]="submitting()"
+      (submittedProduct)="handleUpdate($event)"
+    />
+  }
+</div>
+
+<div class="modal-footer">
+  <button
+    type="button"
+    class="btn btn-outline-secondary"
+    [disabled]="submitting()"
+    (click)="activeModal.dismiss()"
+  >
+    Cancel
+  </button>
+  <button
+    type="submit"
+    form="productForm"
+    class="btn btn-primary"
+    [disabled]="submitting() || productService.product.isLoading()"
+  >
+    @if (submitting()) {
+      <span class="spinner-border spinner-border-sm me-1"></span> Updating...
+    } @else {
+      Save Changes
+    }
+  </button>
+</div>

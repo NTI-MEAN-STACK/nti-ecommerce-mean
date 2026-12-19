@@ -1,0 +1,154 @@
+<div class="container py-5">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Shopping Cart</h1>
+      <p class="text-muted-slate mb-0">
+        Review your selected items before checkout
+      </p>
+    </div>
+    <a routerLink="/products" class="btn btn-navy-outline btn-sm align-self-start">
+      <i class="bi bi-arrow-left me-1"></i> Continue Shopping
+    </a>
+  </div>
+
+  @if (orderConfirmed()) {
+    <div class="alert-checkout-success p-4 p-md-5 mb-4 shadow-sm">
+      <div class="d-flex align-items-start gap-3">
+        <i class="bi bi-check-circle-fill fs-2" style="color: var(--status-success);"></i>
+        <div>
+          <h2 class="h4 fw-bold mb-1" style="color: #065f46;">
+            Order Confirmed Successfully!
+          </h2>
+          <p class="mb-3">
+            Thank you for shopping with NTI Shop. Your order reference is
+            <strong>{{ orderReference() }}</strong>.
+          </p>
+          <a routerLink="/products" class="btn btn-cta px-4">
+            Browse More Products
+          </a>
+        </div>
+      </div>
+    </div>
+  } @else if (cartService.items().length === 0) {
+    <div class="surface-card p-5 text-center">
+      <i class="bi bi-cart-x display-3 text-muted-slate"></i>
+      <h2 class="h4 fw-bold mt-3 mb-2">Your cart is empty</h2>
+      <p class="text-muted-slate mb-4">
+        Explore our catalog and add your favorite products to get started.
+      </p>
+      <a routerLink="/products" class="btn btn-cta px-4 py-2">
+        <i class="bi bi-bag-plus me-2"></i>Explore Products
+      </a>
+    </div>
+  } @else {
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="surface-card p-3 p-md-4">
+          @for (entry of cartService.items(); track entry.product._id) {
+            <div
+              class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 py-3 border-bottom"
+            >
+              <div class="d-flex align-items-center gap-3">
+                <img
+                  [src]="entry.product.image.url"
+                  [alt]="entry.product.name"
+                  class="cart-thumb rounded-3 border"
+                />
+                <div>
+                  <span class="badge text-bg-light border text-muted-slate mb-1">
+                    {{ entry.product.category | titlecase }}
+                  </span>
+                  <h3 class="h6 fw-bold mb-1">
+                    <a
+                      [routerLink]="['/products', entry.product._id]"
+                      class="text-decoration-none heading-brand"
+                    >
+                      {{ entry.product.name }}
+                    </a>
+                  </h3>
+                  <span class="fw-bold" style="color: var(--brand-navy);">
+                    {{ entry.product.price | currency:'EGP':'code':'1.0-0' }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3 ms-sm-auto">
+                <div class="input-group input-group-sm" style="width: 112px;">
+                  <button
+                    type="button"
+                    class="btn btn-navy-outline"
+                    (click)="cartService.updateQty(entry.product._id, entry.qty - 1)"
+                  >
+                    -
+                  </button>
+                  <span class="form-control text-center fw-semibold bg-white">
+                    {{ entry.qty }}
+                  </span>
+                  <button
+                    type="button"
+                    class="btn btn-navy-outline"
+                    [disabled]="entry.qty >= entry.product.stock"
+                    (click)="cartService.updateQty(entry.product._id, entry.qty + 1)"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger rounded-3"
+                  aria-label="Remove item"
+                  (click)="cartService.removeItem(entry.product._id)"
+                >
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="surface-card p-4">
+          <h2 class="h5 fw-bold mb-3">Order Summary</h2>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted-slate">Items ({{ cartService.totalCount() }})</span>
+            <span class="fw-semibold">
+              {{ cartService.subtotal() | currency:'EGP':'code':'1.0-0' }}
+            </span>
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <span class="text-muted-slate">Shipping</span>
+            <span class="fw-semibold">
+              @if (shipping() === 0) {
+                <span style="color: var(--status-success);">Free</span>
+              } @else {
+                {{ shipping() | currency:'EGP':'code':'1.0-0' }}
+              }
+            </span>
+          </div>
+
+          <hr />
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="fw-bold fs-5" style="color: var(--brand-navy);">Total</span>
+            <span class="fw-bold fs-4" style="color: var(--brand-navy);">
+              {{ grandTotal() | currency:'EGP':'code':'1.0-0' }}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-cta w-100 py-2 fs-6"
+            (click)="placeOrder()"
+          >
+            <i class="bi bi-lightning-charge-fill me-1"></i> Buy Now
+          </button>
+          <p class="small text-muted-slate text-center mt-2 mb-0">
+            Free shipping on orders over 2,000 EGP
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+</div>

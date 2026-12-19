@@ -1,0 +1,72 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      @if (authService.profile.isLoading()) {
+        <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+          <div class="spinner-border text-primary mx-auto" role="status"></div>
+          <p class="text-muted mt-2 mb-0">Loading profile...</p>
+        </div>
+      } @else if (authService.profile.error()) {
+        <div class="alert alert-danger d-flex justify-content-between align-items-center">
+          <span>Session expired or unauthorized. Please login again.</span>
+          <button
+            type="button"
+            class="btn btn-sm btn-danger"
+            (click)="authService.logout()"
+          >
+            Login
+          </button>
+        </div>
+      } @else if (authService.profile.value(); as res) {
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div
+                class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold fs-3"
+                style="width: 64px; height: 64px;"
+              >
+                {{ res.data.user.name[0] | titlecase }}
+              </div>
+              <div>
+                <h1 class="h4 fw-bold mb-1">{{ res.data.user.name }}</h1>
+                <p class="text-muted mb-0">{{ res.data.user.email }}</p>
+              </div>
+            </div>
+
+            <ul class="list-group list-group-flush mb-4">
+              <li class="list-group-item d-flex justify-content-between px-0">
+                <span class="text-muted">Role</span>
+                <span class="badge text-bg-primary">{{ res.data.user.role | titlecase }}</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between px-0">
+                <span class="text-muted">Email Status</span>
+                <span class="badge text-bg-success">
+                  {{ res.data.user.isConfirmed ? 'Confirmed' : 'Pending' }}
+                </span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between px-0">
+                <span class="text-muted">Joined</span>
+                <span>{{ res.data.user.createdAt | date:'mediumDate' }}</span>
+              </li>
+            </ul>
+
+            <div class="d-flex flex-wrap gap-2">
+              @if (res.data.user.role === 'admin') {
+                <a routerLink="/admin/dashboard" class="btn btn-primary">
+                  <i class="bi bi-speedometer2 me-1"></i> Open Admin Panel
+                </a>
+              }
+              <button
+                type="button"
+                class="btn btn-outline-danger ms-auto"
+                (click)="authService.logout()"
+              >
+                <i class="bi bi-box-arrow-right me-1"></i> Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
