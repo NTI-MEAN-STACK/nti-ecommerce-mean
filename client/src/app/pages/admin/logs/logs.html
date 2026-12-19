@@ -1,0 +1,96 @@
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">System Logs</h1>
+    <p class="text-muted-slate mb-0">
+      Standard server activity &amp; email delivery logs from MongoDB Atlas
+    </p>
+  </div>
+
+  <div class="d-flex align-items-center gap-2 flex-wrap">
+    <select
+      class="form-select form-select-sm"
+      style="width: 140px;"
+      aria-label="Filter by log level"
+      [ngModel]="level()"
+      (ngModelChange)="level.set($event)"
+    >
+      <option value="">All Levels</option>
+      <option value="info">INFO</option>
+      <option value="warn">WARN</option>
+      <option value="error">ERROR</option>
+    </select>
+
+    <button
+      type="button"
+      class="btn btn-navy-outline btn-sm"
+      (click)="logsResource.reload()"
+    >
+      <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-outline-danger btn-sm"
+      [disabled]="clearing()"
+      (click)="clearAll()"
+    >
+      <i class="bi bi-trash me-1"></i> Clear Logs
+    </button>
+  </div>
+</div>
+
+@if (logsResource.isLoading()) {
+  <div class="surface-card p-4 text-center text-muted-slate">
+    Loading system logs...
+  </div>
+} @else if (logsResource.error()) {
+  <div class="alert alert-danger">
+    Failed to load system logs. Make sure you are logged in as Admin.
+  </div>
+} @else if (logsResource.value(); as res) {
+  <div class="surface-card overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 small">
+        <thead class="table-light">
+          <tr>
+            <th>Time</th>
+            <th>Level</th>
+            <th>Action</th>
+            <th>Message</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (log of res.data.logs; track log._id) {
+            <tr>
+              <td class="text-nowrap text-muted-slate">
+                {{ log.createdAt | date:'short' }}
+              </td>
+              <td>
+                <span
+                  class="badge rounded-pill px-2 py-1"
+                  [class.text-bg-success]="log.level === 'info'"
+                  [class.text-bg-warning]="log.level === 'warn'"
+                  [class.text-bg-danger]="log.level === 'error'"
+                >
+                  {{ log.level | uppercase }}
+                </span>
+              </td>
+              <td class="fw-semibold text-nowrap">{{ log.action }}</td>
+              <td>{{ log.message }}</td>
+              <td>
+                <code class="small text-muted-slate">{{ log.meta | json }}</code>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="text-center text-muted-slate py-4">
+                No logs recorded yet.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

@@ -10,6 +10,7 @@ const globalError = require('./middlewares/globalError');
 const productRoutes = require('./features/products/products.route');
 const userRoutes = require('./features/users/users.route');
 const authRoutes = require('./features/auth/auth.route');
+const logRoutes = require('./features/logs/logs.route');
 
 const app = express();
 
@@ -66,6 +67,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/auth', authRoutes);
 app.use('/products', productRoutes);
 app.use('/users', userRoutes);
+app.use('/logs', logRoutes);
 
 // 404 handler for unmatched routes (Express 5 safe)
 app.use((req, res, next) => {

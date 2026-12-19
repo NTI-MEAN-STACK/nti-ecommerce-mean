@@ -6,6 +6,7 @@ import { AdminLayout } from './layouts/admin-layout/admin-layout';
 import { AuthLayout } from './layouts/auth-layout/auth-layout';
 import { MainLayout } from './layouts/main-layout/main-layout';
 import { Dashboard } from './pages/admin/dashboard/dashboard';
+import { Logs } from './pages/admin/logs/logs';
 import { ManageProducts } from './pages/admin/manage-products/manage-products';
 import { ManageUsers } from './pages/admin/manage-users/manage-users';
 import { ConfirmEmail } from './pages/auth/confirm-email/confirm-email';
@@ -84,6 +85,7 @@ export const routes: Routes = [
         title: 'Manage Products — Admin',
       },
       { path: 'users', component: ManageUsers, title: 'Manage Users — Admin' },
+      { path: 'logs', component: Logs, title: 'System Logs — Admin' },
     ],
   },
   { path: '**', component: Error, title: '404 — Not Found' },
