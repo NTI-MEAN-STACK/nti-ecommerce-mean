@@ -1,3 +1,3 @@
 export const environment = {
-  apiLink: 'http://localhost:3000',
+  apiLink: 'https://nti-ecommerce-mean.vercel.app',
 };
