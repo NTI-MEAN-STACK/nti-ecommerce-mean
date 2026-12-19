@@ -1,0 +1,45 @@
+name: CD — Deploy Node.js Backend to Vercel
+
+on:
+  workflow_dispatch:
+  # Uncomment below after adding VERCEL_* secrets in GitHub Settings:
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - 'server/**'
+  #     - '.github/workflows/deploy-vercel.yml'
+
+jobs:
+  deploy-vercel:
+    name: Verify & Deploy Server to Vercel
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install dependencies & verify syntax
+        run: |
+          npm ci
+          find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel environment info
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build & deploy to Vercel
+        run: |
+          vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+          vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
