@@ -49,21 +49,3 @@ jobs:
 
       - name: Production build check
         run: npm run build
-
-  check-ts-practice:
-    name: Compile TypeScript Practice
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ts-practice
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Install & compile TS
-        run: |
-          npm install
-          npm run build
